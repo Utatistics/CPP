@@ -211,9 +211,7 @@ void testOrderBook() {
         assert(trades[0].buyerIsAggressor);
     }
 
-    //
-    // Seller aggressor flag
-    //
+    /* Seller aggressor flag */
     {
         OrderBook ob;
 

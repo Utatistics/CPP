@@ -56,6 +56,7 @@ std::ostream& operator<<(std::ostream& os, const Optional<T>& opt) {
     else os << "nullopt";
     return os;
 }
+
 template<typename T>
 void printOpt(const Optional<T> &opt) {
     if (!opt) { // the compiler tries to convert opt into 'bool'

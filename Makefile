@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17
+CXXFLAGS = -Wall -Wextra -std=c++17 -pthread
 RELEASEFLAGS = -O2
 DEBUGFLAGS = -g -O0
 
@@ -61,3 +61,4 @@ endif
 
 clean:
 	rm -rf $(BUILD_DIR)
+

@@ -2,24 +2,27 @@
 
 int main () { 
     /*
-        make run TEST=Any 
+        make run TEST=OrderBook 
     */
 
     /* Standard Template Library */
     // testOptional();
     // testVector();
     // testUniquePtr();
-    // testSharedPtr();
+    // testSharedPtr()try;
     // testString();
     // testFunction();
     // testAny();
+    // testThreadSafeStack();
 
     /* Mock QRT questions */
     // testCallable();
     // testTaskScheduler();
     // testEventBus();
     // testSignal();
-    testAllocator();
+    // testAllocator();
+    // testOrderBook();
+    testSPSCQueue();
     
     return 0;
 }
