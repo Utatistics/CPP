@@ -18,6 +18,7 @@ void testSignal();
 void testAllocator();
 void testOrderBook();
 void testSPSCQueue();
+void testMemoryDefragmenter();
 
 /*
 Based on this description, can you help me generate the interview problem? 

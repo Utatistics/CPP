@@ -2,6 +2,7 @@
 
 int main () { 
     /*
+    When finised implementing, just run this:
         make run TEST=OrderBook 
     */
 
@@ -9,7 +10,7 @@ int main () {
     // testOptional();
     // testVector();
     // testUniquePtr();
-    // testSharedPtr()try;
+    // testSharedPtr();
     // testString();
     // testFunction();
     // testAny();
@@ -22,8 +23,10 @@ int main () {
     // testSignal();
     // testAllocator();
     // testOrderBook();
-    testSPSCQueue();
+    // testSPSCQueue();
+    testMemoryDefragmenter();
     
+
     return 0;
 }
 
