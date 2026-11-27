@@ -17,7 +17,6 @@ void testUniquePtr() {
     assert((bool)u2 == true);
     assert((bool)u1 == false);
 
-
     // move assignment
     UniquePtr<std::string> u3;
     u3 = std::move(u2);

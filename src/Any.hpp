@@ -110,3 +110,18 @@ private:
     Base* _m_ptr = nullptr; // can't do Base<T>
 
 };
+
+
+#include <any>
+
+int main () {
+    std::any data;
+
+    data = 2;
+    data = "Utatistics";
+    data = std::string("Utatistics");
+
+    std::any_cast<std::string>(data);
+
+    return 0;
+}

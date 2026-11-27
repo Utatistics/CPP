@@ -2,75 +2,57 @@
 
 template<typename T>
 class UniquePtr {
+private:
+    T* m_ptr = nullptr;
+
 public:
-    /* constructor */  
-    UniquePtr(T* ptr = nullptr) : _size(sizeof(T)), _ptr(ptr) {}
+    UniquePtr() = default;
+
+    explicit UniquePtr(T* ptr) : m_ptr(ptr) {}
     
-    UniquePtr(const UniquePtr& other) = delete; // copy constructor disabled.
-
-    UniquePtr(UniquePtr&& other) { // move constructor
-        _size = other._size;
-        _ptr = other._ptr;
-
-        other._size = 0;
-        other._ptr = nullptr;
-    }
-
-    /* destructor */
     ~UniquePtr() {
-        delete _ptr; // free resource
+        delete m_ptr;
     }
 
-    /* oprator overload */
-    UniquePtr& operator=(const UniquePtr& other) = delete; // copy assignment operator *disabled
+    UniquePtr(const UniquePtr& other) = delete;
+    UniquePtr& operator=(const UniquePtr& other) = delete;
+
+    UniquePtr(UniquePtr&& other) {
+        m_ptr = other.m_ptr;
+        other.m_ptr = nullptr;
+    }
     
-    UniquePtr& operator=(UniquePtr&& other) { // move assignment operator
-        if (this == &other) return *this; // address check
-        delete _ptr;
-
-        _size = other._size;
-        _ptr = other._ptr;
-
-        other._size = 0;
-        other._ptr = nullptr;
-
+    UniquePtr& operator=(UniquePtr&& other) {
+        if (&other == this) {
+            return *this;
+        }
+        m_ptr = other.m_ptr;
+        other.m_ptr = nullptr;
         return *this;
-    } 
-
-    T& operator*() { // dereference operator
-        return *_ptr; 
-    }
-    const T& operator*() const { 
-        return *_ptr; 
     }
 
-    T* operator->() const { // arrow operator, must be a member
-         return _ptr;
+    T operator*() {
+        return *m_ptr;
     }
 
-    explicit operator bool() const {
-        return _ptr != nullptr; 
+    T* operator->() {
+        return m_ptr;
+    }
+    explicit operator bool() {
+        return m_ptr != nullptr;
     }
 
-    // methods
-    void reset(T* ptr = nullptr) { // replace
-        if (_ptr) delete _ptr;
-
-        if (ptr) _ptr = ptr;
-        else _ptr = nullptr;
+    void reset(T* ptr) {
+        delete m_ptr;
+        m_ptr = ptr;
     }
 
-    T* release () { // give away an ownership    
-        T* ptr = _ptr;
-        
-        _ptr = nullptr;
-        _size = 0;
+    T* release() {
+        auto ptr = m_ptr;
+        m_ptr = nullptr;
 
         return ptr;
     }
 
-
-private:
-    size_t _size;
-    T* _ptr;
 };
+

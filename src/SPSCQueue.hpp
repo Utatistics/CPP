@@ -6,11 +6,18 @@
 
 template <typename T>
 class spscQueue { 
+private:
+    const std::size_t m_capacity;
+    T* m_ringBuffer;
+
+    std::atomic<std::size_t> m_pushCursor;
+    std::atomic<std::size_t> m_popCursor;
+
 public:
     explicit spscQueue(std::size_t capacity) :
         m_capacity(capacity),
         m_ringBuffer(
-                static_cast<T*>( // ::operator new returns void*
+                static_cast<T*>( // ::operator new returns void*, so convert to T*
                     ::operator new(sizeof(T) * capacity) // allocate but not construct
                     )
                 )
@@ -56,12 +63,6 @@ public:
 
     static_assert(std::atomic<size_t>::is_always_lock_free);
 
-private:
-    std::size_t m_capacity;
-    T* m_ringBuffer;
-
-    std::atomic<T> m_pushCursor;
-    std::atomic<T> m_popCursor;
 };
 
 

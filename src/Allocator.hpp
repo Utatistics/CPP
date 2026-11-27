@@ -1,7 +1,6 @@
 #include <stdexcept>
 
-class Allocator
-{
+class Allocator {
 private:
     struct Header {
         std::size_t size;

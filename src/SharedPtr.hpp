@@ -1,88 +1,74 @@
 #pragma once
 
+#include <cstddef>
+
+struct ControlBlock {
+    std::size_t reference_counter = 0;        
+};
+    
 template<typename T>
 class SharedPtr {
-private :
-
-    struct ControlBlock {
-        int cnt;
-        ControlBlock() : cnt(1) {};
-    };
-
-    T* _ptr;
-    ControlBlock* _ctrlb; // pointer to a central block
+private:
+    T* m_ptr = nullptr;
+    ControlBlock* m_cbptr = nullptr;
 
 public:
-    /* constructors */
-    SharedPtr(T* ptr = nullptr) : _ptr(ptr) {
-        if (ptr) _ctrlb = new ControlBlock();
-        else _ctrlb  = nullptr;
+    SharedPtr() {};
+
+    explicit SharedPtr(T* ptr) : m_ptr(ptr) {
+        m_cbptr = new ControlBlock();
+        m_cbptr->reference_counter++;
     }
 
-    SharedPtr(const SharedPtr& other) { // copy constructor
-        _ctrlb = other._ctrlb;
-        if (_ctrlb)
-            _ctrlb->cnt++;
-        
-         _ptr = other._ptr;
+    SharedPtr(const SharedPtr& other) : m_ptr(other.m_ptr), m_cbptr(other.m_cbptr)
+    {
+        m_cbptr->reference_counter++;
     }
 
-    /* destructor */
-    ~SharedPtr () {
-        if (_ctrlb) {
-            _ctrlb->cnt--;
-            if (_ctrlb->cnt == 0) {
-                delete _ptr;
-                delete _ctrlb;
-            }
-        }       
+    ~SharedPtr() {
+        if (--m_cbptr->reference_counter == 0) {
+            delete m_ptr;
+            delete m_cbptr;
+        }
     }
 
     /* operator overload */
-    SharedPtr& operator=(const SharedPtr& other) { // copy assignment operator
-        if (this == &other) return *this;
+    T operator*() {
+        return *m_ptr;
+    }
 
-        if (_ctrlb) {
-            _ctrlb->cnt--;
-            if (_ctrlb->cnt == 0) {
-                delete _ptr;
-                delete _ctrlb;
-            }
+    SharedPtr& operator=(const SharedPtr& other) {
+        if (this == &other) {
+            return *this;
         }
+        
+        if (m_cbptr) {
+            if (--m_cbptr->reference_counter == 0) {
+                delete m_ptr;
+                delete m_cbptr;
+            }
+        }   
 
-        _ptr = other._ptr;
-        _ctrlb = other._ctrlb;
-        if (_ctrlb) _ctrlb->cnt++;
+        m_ptr = other.m_ptr;
+        m_cbptr = other.m_cbptr;
+        m_cbptr->reference_counter++;
 
         return *this;
     }
 
-    T& operator*() { // dereference pointe
-        return *_ptr;
-    }
-    const T& operator*() const { // dereference pointer
-        return *_ptr;
-    }
-
     /* member functions */
-    int use_count() const {
-        if (_ctrlb) return _ctrlb->cnt;
-        else return 0;
+    size_t use_count() {
+        return m_cbptr->reference_counter;
     }
 
-    void reset(T* ptr = nullptr) {
-        if (_ctrlb) {
-            _ctrlb->cnt--;
-            if (_ctrlb->cnt == 0) {
-                delete _ptr;
-                delete _ctrlb;
-            }
-        }
-        _ptr = ptr;
-        if (ptr) 
-            _ctrlb = new ControlBlock();
-        else
-            _ctrlb = nullptr;
+    void reset(T* ptr) {
+        --m_cbptr->reference_counter;
+
+        m_ptr = ptr;
+        m_cbptr = new ControlBlock();
+        m_cbptr->reference_counter++;
     }
 
 };
+
+
