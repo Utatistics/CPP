@@ -10,7 +10,7 @@ class Callable {
 */
 public:
     /* memmber strucct */
-    struct Base {
+    struct Base { // interface
         Base() = default;
         virtual ~Base() = default;
         virtual void call() = 0;
@@ -38,7 +38,7 @@ public:
     }
     
     template <typename F>
-    Callable(F callable) {
+    Callable(F callable) { // ctor
         _m_ptr = new Derived<F>(callable);
     }
 

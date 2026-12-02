@@ -5,8 +5,8 @@
 template <typename Signature>
 class Function;
 
-template <typename R, typename... Args>
-class Function<R(Args...)> {
+template <typename R, typename... Args> 
+class Function<R(Args...)> { // return type and argument
 /*
     more generic version of std::function
         - std::function is tied to single unique function signature

@@ -1,3 +1,5 @@
+#include <cstddef>
+
 template <std::size_t Capacity>
 class StackAllocator {
 public:

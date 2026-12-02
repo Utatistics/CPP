@@ -36,7 +36,7 @@ public:
         std::cout << '\n';
     }
 
-    ITask* clone () const { // deep copy
+    ITask* clone () const override { // deep copy
         PrintTask* task = new PrintTask(nullptr);
 
         task->_m_size = _m_size;

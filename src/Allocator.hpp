@@ -54,8 +54,7 @@ public:
     void* allocate(std::size_t size) {
         Header* cur = m_header; // starts at the buffer
 
-        while (cur)
-        {
+        while (cur) {
             // should fit
             if (cur->isFree && cur->size >= size) {
                 // should split 

@@ -1,138 +1,127 @@
-#include <iostream>
-#include <string.h>
+#pragma once
+
+#include <cstddef>
+#include <cstring>
 
 class String {
 private:
-    static constexpr size_t SSO_SIZE = 16; // set in compile timme
+    static constexpr std::size_t SSO_SIZE = 16;
 
 public:
-    /* constructors */
-    String() : _size(0), _isSSO(true) {  // default constructor
-        _sso[0] = '\0';
-    };
+    String() : m_size(0), m_isSSO(true) {
+        m_sso[0] = '\0';
+    }
 
-    String(const char* cstr) { // *constructor with 1 arg can be used for implicit conversion
-        _size = strlen(cstr);
+    explicit String(const char* cstr) { // in C++, string literal is const char* 
+        m_size = std::strlen( cstr); // does not count '\0'
 
-        if (_size <= SSO_SIZE) {
-            _isSSO = true;
-            memcpy(_sso, cstr, _size + 1);
-        } else {
-            _data = new char[_size + 1];
-            memcpy(_data, cstr, _size);
+        if (m_size <= SSO_SIZE) {
+            m_isSSO = true;
+            std::memcpy(m_sso, cstr, m_size + 1);
+            // std::copy(cstr, cstr + m_size + 1, m_sso);
+        }
+        else {
+            m_data = new char[m_size + 1]; // init array with new * returns pointer
+            std::memcpy(m_data, cstr, m_size + 1);
         }
     }
 
-    String(const String& other) { // copy constructor
-        // std::cout << "copy constructor called." << std::endl;
-        _size = other._size;
-        _data = new char[_size];
-        memcpy(_data, other._data, _size);
+    String (const String& rhs) {
+        if (rhs.m_isSSO) {
+            std::memcpy(m_sso, rhs.m_sso, rhs.m_size + 1);
+        }
+        else {
+            m_data = new char[rhs.m_size + 1];
+            std::memcpy(m_data, rhs.m_data, rhs.m_size + 1);
+        }
+
+        m_size = rhs.m_size;
+        m_isSSO = rhs.m_isSSO;
+
     }
 
-    String(String&& other) noexcept { // move constructor
-        std::cout << "move constructor called." << std::endl;
-        _size = other._size;
-        _data = other._data;
+    String (String&& rhs) {
+        if (rhs.m_isSSO) { // copy
+            std::memcpy(m_sso, rhs.m_sso, rhs.m_size + 1);
+        }
+        else {
+            m_data = rhs.m_data;
+            rhs.m_data = nullptr;
+        }
+        m_size = rhs.m_size;
+        m_isSSO = rhs.m_isSSO;
 
-        // hollow object
-        other._size = 0;
-        other._data = nullptr;
+        rhs.m_size = 0;
+        rhs.m_isSSO = true;
+        rhs.m_sso[0] = '\0';
     }
+    
+    String& operator=(const String& rhs) {
+        if (&rhs == this) return *this;
+        
+        if (rhs.m_isSSO) {
+            std::memcpy(m_sso, rhs.m_sso, rhs.m_size + 1);
+        }
+        else {
+            delete[] m_data; // the size might change
+            m_data = new char[m_size + 1]; // init array with new * returns pointer
+            std::memcpy(m_data, rhs.m_data, rhs.m_size + 1);
+        }
+        
+        m_isSSO = rhs.m_isSSO;
+        m_size = rhs.m_size;
 
-    /* destructor */
+        return *this;
+    }
+    
+    String& operator=(String&& rhs) {
+        if (&rhs == this) return *this;
+
+        m_isSSO = rhs.m_isSSO;
+        m_size = rhs.m_size;
+        if (m_isSSO) { // copy
+            std::memcpy(m_sso, rhs.m_sso, m_size + 1);
+        }
+        else {
+            delete[] m_data;
+            m_data = rhs.m_data;
+            rhs.m_data = nullptr;
+        }
+
+        rhs.m_isSSO = true;
+        rhs.m_sso[0] = '\0';
+        rhs.m_size = 0;
+
+        return *this;
+    }
+    
     ~String() {
-        delete[] _data;
-    }
-
-    /* operator overload*/
-    String& operator=(const String& other) { // copy assignment operator
-        if (this == &other) return *this;
-        delete[] _data;
-        
-        _size = other._size;
-        _data = new char[_size];
-        memcpy(_data, other._data, _size);
-
-        return *this;
-    }
-
-    String& operator=(String&& other) noexcept { // move assignment operator
-        if (this == &other) return *this;
-        delete[] _data;        
-
-        _size = other._size;
-        _data = other._data;
-
-        other._size = 0;
-        other._data = nullptr;
-
-        return *this;
-    }
-    
-    bool operator==(const String& other) const {
-        if (this == &other) return true;
-        if (_size != other._size) return false;
-
-        bool res = true;
-        for (size_t i = 0; i < _size; i++) {
-            if (_data[i] != other._data[i]) {
-                res = false;
-                break;
-            }
+        if (!m_isSSO) {
+            delete[] m_data;
         }
-        return res;
     }
 
-    bool operator==(const std::string& string) const {
-        if (_size != string.size()) return false;
-
-        bool res = true;
-        for (size_t i = 0; i < _size; i++) {
-            if (_data[i] != string[i]) {
-                res = false;
-                break;
-            }
-        }
-        return res;
-    }
-    
-    bool operator==(const char* cstr) {
-        if (!cstr) return false;
-        if (_size != strlen(cstr)) return false;
-
-        bool res = true;
-        for (size_t i = 0; i < _size; i++) {
-            if (_data[i] != cstr[i]) {
-                res = false;
-                break;
-            }
-        }
-        return res;
-        
+    bool operator==(String rhs) const {
+        if (m_isSSO) return strcmp(m_sso, rhs.c_str());
+        else return strcmp(m_data, rhs.c_str());
     }
 
-    /* methods */
-    const char* c_str() const { 
-        return _data;
+    bool operator==(const char* rhs) const {
+        if (m_isSSO) return strcmp(m_sso, rhs);
+        else return strcmp(m_data, rhs);
     }
 
-    void printString() {
-        for (size_t i = 0; i < _size; i++) {
-            printf("%c", _data[i]);
-        }
-        printf("\n");
-        
+    char* c_str() {
+        if (m_isSSO) return m_sso;
+        else return m_data;
     }
 
 private:
+    std::size_t m_size;
+    bool m_isSSO = false;
+
     union {
-        char* _data = nullptr; // allocated on heap
-        char _sso[SSO_SIZE]; // part of object memory layout
+        char m_sso[SSO_SIZE]; // stack allocate
+        char* m_data = nullptr; // dynamic allocate
     };
-
-    size_t _size = 0;
-    bool _isSSO;
-
 };
-

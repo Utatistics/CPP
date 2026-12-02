@@ -11,7 +11,7 @@ int main () {
     // testVector();
     // testUniquePtr();
     // testSharedPtr();
-    // testString();
+    testString();
     // testFunction();
     // testAny();
     // testThreadSafeStack();
@@ -24,8 +24,9 @@ int main () {
     // testAllocator();
     // testOrderBook();
     // testSPSCQueue();
-    testMemoryDefragmenter();
-    
+    // testMemoryDefragmenter();
+    // testJobRunner();
+    // testMarketDataCache();
 
     return 0;
 }

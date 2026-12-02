@@ -8,7 +8,6 @@ void testUniquePtr();
 void testSharedPtr();
 void testFunction();
 void testAny();
-void testThreadSafeStack();
 
 /* Quant Dev Mock Interview */
 void testCallable();
@@ -17,8 +16,12 @@ void testEventBus();
 void testSignal();
 void testAllocator();
 void testOrderBook();
+void testThreadSafeStack();
 void testSPSCQueue();
 void testMemoryDefragmenter();
+void testJobRunner();
+void testMarketDataCache();
+void testPoolAllocator();
 
 /*
 Based on this description, can you help me generate the interview problem? 
