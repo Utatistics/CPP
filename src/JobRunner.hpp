@@ -4,7 +4,6 @@
 #include <map>
 #include <queue>
 #include <stdexcept>
-#include <unordered_set>
 #include <vector>
 
 class JobRunner {

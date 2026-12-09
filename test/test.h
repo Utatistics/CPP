@@ -23,6 +23,7 @@ void testMemoryDefragmenter();
 void testJobRunner();
 void testMarketDataCache();
 void testPoolAllocator();
+void testMarketDataCompressor();
 
 /*
 Based on this description, can you help me generate the interview problem? 

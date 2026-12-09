@@ -27,8 +27,7 @@ void testThreadPool() {
         assert(result.get() == 42);
     }
 
-    // 3. Submit a task with arguments
-    {
+    { // 3. Submit a task with arguments
         ThreadPool pool(2);
 
         auto result = pool.submit(

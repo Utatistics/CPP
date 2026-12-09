@@ -14,52 +14,62 @@ public:
         Base() = default;
         virtual ~Base() = default;
         virtual void call() = 0;
+        virtual Base* clone() = 0;
     };
 
     template <typename T>
     struct Derived : public Base{
     public:
         Derived() = default;
-        Derived(T callable) : _m_callable(callable) {};
+        Derived(T callable) : m_callable(callable) {};
         
         void call() override {
-            _m_callable();
+            m_callable();
+        }
+
+        T* clone () const override {
+            return new Derived<T>(m_callable);
         }
 
     private:
-        T _m_callable;
+        T m_callable;
     };
 
     /* constructors */
     Callable() = default; // default constructor
     
     Callable(const Callable& other) { // copy constructor
-        _m_ptr = other._m_ptr;
+        if (other.m_ptr) {
+            m_ptr = other.m_ptr->clone();
+        }
     }
     
     template <typename F>
     Callable(F callable) { // ctor
-        _m_ptr = new Derived<F>(callable);
+        m_ptr = new Derived<F>(callable);
     }
 
     ~Callable() { // destructor
-        delete _m_ptr;
+        delete m_ptr;
     }
 
     /* operator overload */
     Callable& operator=(const Callable& other) { // copy assignment
         if (&other == this) return *this;
         
-        delete _m_ptr;
-        _m_ptr = other._m_ptr;
+        delete m_ptr;
+        if (other.m_ptr) {
+            m_ptr = other.m_ptr;
+        }
+        return *this;
     }
     
     /* method */
     void call() {
-        _m_ptr->call();
+        m_ptr->call();
     }
 
 private:
-    Base* _m_ptr = nullptr;
+    Base* m_ptr = nullptr;
 };
 

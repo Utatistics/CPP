@@ -1,6 +1,5 @@
 #include <cassert>
 #include <iostream>
-#include <functional>
 #include <string>
 
 #include "../src/Callable.hpp"

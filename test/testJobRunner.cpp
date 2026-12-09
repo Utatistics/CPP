@@ -209,7 +209,8 @@ void testJobRunner() {
 
         try {
             runner.process(jobs);
-        } catch (const std::invalid_argument&) {
+        } 
+        catch (const std::invalid_argument&) {
             thrown = true;
         }
 

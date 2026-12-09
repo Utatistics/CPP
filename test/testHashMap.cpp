@@ -2,7 +2,6 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
-#include <functional>
 
 #include "../src/HashMap.hpp"
 
