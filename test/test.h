@@ -7,6 +7,7 @@ void testVector();
 void testUniquePtr();
 void testSharedPtr();
 void testFunction();
+void testHashMap();
 void testAny();
 
 /* Quant Dev Mock Interview */

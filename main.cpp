@@ -11,10 +11,11 @@ int main () {
     // testVector();
     // testUniquePtr();
     // testSharedPtr();
-    testString();
+    // testString();
     // testFunction();
     // testAny();
     // testThreadSafeStack();
+    testHashMap();
 
     /* Mock QRT questions */
     // testCallable();
